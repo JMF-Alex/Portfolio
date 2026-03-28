@@ -1,0 +1,115 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "projects": "Projects",
+    "contact": "Contact"
+  },
+  "hero": {
+    "name": "JMF",
+    "role": "Full-Stack Developer",
+    "description": "I craft digital experiences that blend clean code with stunning design. Specializing in modern web technologies to bring ideas to life.",
+    "cta_projects": "View Projects",
+    "cta_contact": "Get in Touch"
+  },
+  "about": {
+    "title": "About me",
+    "subtitle": "Get to know me and my journey",
+    "bio_title": "Who I am",
+    "bio_p1": "I'm a passionate developer with a love for creating elegant, performant web applications. My journey in tech started several years ago and I've been continuously learning and building ever since.",
+    "bio_p2": "I believe in writing clean, maintainable code and creating user experiences that are both beautiful and intuitive. When I'm not coding, you'll find me exploring new technologies and contributing to open-source projects.",
+    "skills_title": "Skills & Technologies",
+    "experience_title": "Experience",
+
+    "exp1_role": "Full-Stack Developer",
+    "exp1_company": "Student",
+    "exp1_period": "2023 - Present",
+    "exp1_desc": "Development of web applications and software in general, learning new technologies and improving my skills, cloud infrastructure, Node, Golang, Python, Java, Javascript...",
+
+    "exp2_role": "Junior Developer",
+    "exp2_company": "Student",
+    "exp2_period": "2021 - 2023",
+    "exp2_desc": "First plugins and more advanced applications in Java, Python and Node.js",
+
+    "exp3_role": "Beginner",
+    "exp3_company": "Student",
+    "exp3_period": "2019 - 2021",
+    "exp3_desc": "First projects in Python and HTML/JS/CSS."
+  },
+  "projects": {
+    "title": "Projects",
+    "subtitle": "A selection of my recent work",
+    "filter_all": "All",
+    "filter_web": "Web",
+    "filter_app": "App",
+    "view_project": "View Project",
+    "view_code": "Source Code",
+
+    "project1_title": "Tect.host Website",
+    "project1_desc": "A modern website optimized for SEO and exceptional performance without compromising design.",
+
+    "project2_title": "The Impostor Game",
+    "project2_desc": "A modern web application to play the game of the impostor with friends with private rooms and voting system.",
+
+    "project3_title": "HCSS Framework",
+    "project3_desc": "A complete CSS framework with all the utilities and components needed to develop a web application.",
+
+    "project4_title": "TShell",
+    "project4_desc": "A terminal application with all the integrated utilities to manage a Linux system without executing commands.",
+
+    "project5_title": "HCS-Manager",
+    "project5_desc": "An application to manage purchases and sales of CS2 items working with the Steam API and other markets.",
+
+    "project6_title": "Hex Generator",
+    "project6_desc": "A web application to generate gradients with hexadecimal codes between two or more selectable colors.",
+
+    "project7_title": "H-VMs",
+    "project7_desc": "A desktop application to create and manage Hyper-V virtual machines with a graphical interface.",
+
+    "project8_title": "TVoidGenerator",
+    "project8_desc": "A Minecraft plugin to generate empty worlds with customizable parameters and configurations using the PaperMC API.",
+
+    "project9_title": "Tect-Starter",
+    "project9_desc": "A complete script for Windows and Linux to start Minecraft servers without executing commands customizing many functions.",
+
+    "project10_title": "HNotepad",
+    "project10_desc": "A code editor with support for multiple languages and code autocompletion.",
+
+    "project11_title": "HPE",
+    "project11_desc": "A desktop application to edit photos with export in multiple image formats.",
+
+    "project12_title": "HKG",
+    "project12_desc": "A desktop application to record everything that is pressed on the keyboard (keylogger).",
+
+    "project13_title": "HAC",
+    "project13_desc": "A desktop application to make automatic clicks with customizable tempo (autoclicker) using Windows API.",
+
+    "project14_title": "README-Generator",
+    "project14_desc": "A web application to create README files for github repositories of programming projects in Markdown.",
+
+    "project15_title": "TSetSpawn",
+    "project15_desc": "A Minecraft plugin to create and manage different player spawn points with customizable parameters."
+  },
+  "contact": {
+    "title": "Get in touch",
+    "subtitle": "Have a project in mind? Let's talk",
+    "name_label": "Name",
+    "name_placeholder": "Your name",
+    "email_label": "Email",
+    "email_placeholder": "your@email.com",
+    "message_label": "Message",
+    "message_placeholder": "Tell me about your project...",
+    "send": "Send Message",
+    "sending": "Sending...",
+    "success": "Message sent successfully!",
+    "error": "Something went wrong. Please try again.",
+    "info_title": "Let's work together",
+    "info_desc": "I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision.",
+    "email_me": "Email me at",
+    "follow": "Follow me"
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "built_with": "Built with Next.js & Tailwind CSS"
+  }
+}

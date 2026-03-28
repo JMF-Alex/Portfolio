@@ -1,0 +1,115 @@
+{
+  "nav": {
+    "home": "Inicio",
+    "about": "Sobre mí",
+    "projects": "Proyectos",
+    "contact": "Contacto"
+  },
+  "hero": {
+    "name": "JMF",
+    "role": "Desarrollador Full-Stack",
+    "description": "Creo experiencias digitales que combinan código limpio con diseño impactante. Especializado en tecnologías web modernas para dar vida a las ideas.",
+    "cta_projects": "Ver proyectos",
+    "cta_contact": "Contáctame"
+  },
+  "about": {
+    "title": "Sobre mí",
+    "subtitle": "Conóceme y mi trayectoria",
+    "bio_title": "Quién soy",
+    "bio_p1": "Soy un desarrollador apasionado con amor por crear aplicaciones web elegantes y eficientes. Mi camino en la tecnología comenzó hace varios años y desde entonces no he dejado de aprender y construir.",
+    "bio_p2": "Creo en escribir código limpio y mantenible, y en crear experiencias de usuario que sean tanto hermosas como intuitivas. Cuando no estoy programando, me encontrarás explorando nuevas tecnologías y contribuyendo a proyectos de código abierto.",
+    "skills_title": "Habilidades y Tecnologías",
+    "experience_title": "Experiencia",
+
+    "exp1_role": "Desarrollador Full-Stack",
+    "exp1_company": "Estudiante",
+    "exp1_period": "2023 - Presente",
+    "exp1_desc": "Desarrollo de aplicaciones web y software en general, aprendiendo nuevas tecnologías y mejorando mis habilidades, infraestructura cloud, Node, Golang, Python, Java, Javascript...",
+
+    "exp2_role": "Desarrollador Junior",
+    "exp2_company": "Estudiante",
+    "exp2_period": "2021 - 2023",
+    "exp2_desc": "Primeros plugins y aplicaciones mas avanzadas en Java, Python y Node.js",
+
+    "exp3_role": "Comienzos",
+    "exp3_company": "Estudiante",
+    "exp3_period": "2019 - 2021",
+    "exp3_desc": "Primeros proyectos en Python y HTML/JS/CSS."
+  },
+  "projects": {
+    "title": "Proyectos",
+    "subtitle": "Una selección de mis trabajos recientes",
+    "filter_all": "Todos",
+    "filter_web": "Web",
+    "filter_app": "App",
+    "view_project": "Ver Proyecto",
+    "view_code": "Código Fuente",
+
+    "project1_title": "Web de Tect.host",
+    "project1_desc": "Una página moderna optimizada para SEO y rendimiento excepcional sin dejar el diseño de lado.",
+
+    "project2_title": "Juego de El Impostor",
+    "project2_desc": "Una aplicación web moderna para jugar con amigos al juego del impostor con salas privadas y sistema de votación.",
+
+    "project3_title": "HCSS Framework",
+    "project3_desc": "Un framework completo de CSS con todas las utilidades y componentes necesarios para desarrollar una aplicación web.",
+
+    "project4_title": "TShell",
+    "project4_desc": "Una aplicación de terminal con todas las utilidades integradas para administrar un sistema Linux sin ejecutar comandos.",
+
+    "project5_title": "HCS-Manager",
+    "project5_desc": "Una aplicación para gestionar compras y ventas de artículos de CS2 funcionando con la API de Steam y otros mercados.",
+
+    "project6_title": "Hex Generator",
+    "project6_desc": "Una aplicación web para generar degradados con códigos hexadecimales entre dos o varios colores seleccionables.",
+
+    "project7_title": "H-VMs",
+    "project7_desc": "Una aplicación de escritorio para gestionar máquinas virtuales de Hyper-V con una interfaz gráfica.",
+
+    "project8_title": "TVoidGenerator",
+    "project8_desc": "Un plugin de Minecraft para generar mundos vacíos con parámetros customizables usando la API de PaperMC.",
+
+    "project9_title": "Tect-Starter",
+    "project9_desc": "Un script completo para Windows y Linux para iniciar servidores de Minecraft sin ejecutar comandos personalizando muchas funciones.",
+
+    "project10_title": "HNotepad",
+    "project10_desc": "Un editor de código con soporte para varios lenguajes y autocompletado de código.",
+
+    "project11_title": "HPE",
+    "project11_desc": "Una aplicación de escritorio para editar fotos con exportación en múltiples formatos de imagen.",
+
+    "project12_title": "HKG",
+    "project12_desc": "Una aplicación de escritorio para registrar todo lo que se pulsa en el teclado (keylogger).",
+
+    "project13_title": "HAC",
+    "project13_desc": "Una aplicación de escritorio para hacer clis automáticos con tempo personalizable (autoclicker).",
+
+    "project14_title": "README-Generator",
+    "project14_desc": "Una aplicación web para crear archivos README para repositorios de github de proyectos de programación.",
+
+    "project15_title": "TSetSpawn",
+    "project15_desc": "Un plugin de Minecraft para crear y gestionar distintos puntos de aparición de jugadores con parámetros personalizables."
+  },
+  "contact": {
+    "title": "Contacto",
+    "subtitle": "¿Tienes un proyecto en mente? Hablemos",
+    "name_label": "Nombre",
+    "name_placeholder": "Tu nombre",
+    "email_label": "Correo electrónico",
+    "email_placeholder": "tu@email.com",
+    "message_label": "Mensaje",
+    "message_placeholder": "Cuéntame sobre tu proyecto...",
+    "send": "Enviar Mensaje",
+    "sending": "Enviando...",
+    "success": "¡Mensaje enviado con éxito!",
+    "error": "Algo salió mal. Inténtalo de nuevo.",
+    "info_title": "Trabajemos juntos",
+    "info_desc": "Siempre estoy abierto a discutir nuevos proyectos, ideas creativas u oportunidades para ser parte de tu visión.",
+    "email_me": "Escríbeme a",
+    "follow": "Sígueme"
+  },
+  "footer": {
+    "rights": "Todos los derechos reservados.",
+    "built_with": "Hecho con Next.js y Tailwind CSS"
+  }
+}
