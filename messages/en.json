@@ -88,7 +88,16 @@
     "project14_desc": "A web application to create README files for github repositories of programming projects in Markdown.",
 
     "project15_title": "TSetSpawn",
-    "project15_desc": "A Minecraft plugin to create and manage different player spawn points with customizable parameters."
+    "project15_desc": "A Minecraft plugin to create and manage different player spawn points with customizable parameters.",
+
+    "project16_title": "TChat",
+    "project16_desc": "A Minecraft plugin to create and manage different player chat channels.",
+
+    "project17_title": "HR Proxy",
+    "project17_desc": "A reverse proxy server to serve HTTP servers.",
+
+    "project18_title": "HLookingGlass",
+    "project18_desc": "Modern looking glass web application built with NextJS and TailwindCSS."
   },
   "contact": {
     "title": "Get in touch",
@@ -110,6 +119,6 @@
   },
   "footer": {
     "rights": "All rights reserved.",
-    "built_with": "Built with Next.js & Tailwind CSS"
+    "info": "Full Stack Developer & Sysadmin"
   }
 }

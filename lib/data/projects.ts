@@ -15,5 +15,8 @@ export const allProjects: Project[] = [
   { key: "project12", tags: ["Python", "Tkinter"], category: "app", projectUrl: "https://github.com/JMF-Alex/HKG/", codeUrl: "https://github.com/JMF-Alex/HKG" },
   { key: "project13", tags: ["Python", "Tkinter"], category: "app", projectUrl: "https://github.com/JMF-Alex/HAC/", codeUrl: "https://github.com/JMF-Alex/HAC" },
   { key: "project14", tags: ["HTML", "Javascript", "CSS"], category: "web", projectUrl: "https://jmf-alex.github.io/README-Generator/", codeUrl: "https://github.com/JMF-Alex/README-Generator" },
-  { key: "project15", tags: ["Java", "Maven", "YAML"], category: "app", projectUrl: "https://www.spigotmc.org/resources/tsetspawn-1-13-1-21-5-next-generation-spawn-plugin.111179/", codeUrl: "https://github.com/JMF-Alex/TSetSpawn" }
+  { key: "project15", tags: ["Java", "Maven", "YAML"], category: "app", projectUrl: "https://www.spigotmc.org/resources/tsetspawn-1-13-1-21-5-next-generation-spawn-plugin.111179/", codeUrl: "https://github.com/JMF-Alex/TSetSpawn" },
+  { key: "project16", tags: ["Java", "Maven", "YAML"], category: "app", projectUrl: "https://www.spigotmc.org/resources/tchat-1-21-26-1-2-the-most-advanced-chat-plugin.111858/", codeUrl: "https://github.com/TectHost/TChat5" },
+  { key: "project17", tags: ["Rust", "Tokio"], category: "app", projectUrl: "https://github.com/JMF-Alex/hr-proxy", codeUrl: "https://github.com/JMF-Alex/hr-proxy"},
+  { key: "project18", tags: ["Next.js", "TailwindCSS", "Typescript"], category: "web", projectUrl: "https://h-looking-glass.vercel.app", codeUrl: "https://github.com/JMF-Alex/HLookingGlass"}
 ];
