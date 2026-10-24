@@ -3,6 +3,6 @@ export type Project = {
     tags: string[];
     category: string;
     projectUrl: string;
-    codeUrl: string;
+    codeUrl?: string;
     featured?: boolean;
 }

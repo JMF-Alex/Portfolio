@@ -1,29 +1,24 @@
+import AnimatedSection from "@/components/ui/AnimatedSection";
+
 type Props = {
+  eyebrow?: string;
   title: string;
   subtitle?: string;
+  as?: "h1" | "h2";
 };
 
-export default function SectionTitle({ title, subtitle }: Props) {
+export default function SectionTitle({ eyebrow, title, subtitle, as: Heading = "h2" }: Props) {
   return (
-    <div className="text-center mb-16">
-      <h2
-        className="font-black tracking-tighter leading-none inline-block"
-        style={{
-          fontSize: "clamp(2rem, 5vw, 3.5rem)",
-          color: "#3b82f6",
-        }}
-      >
-        {title}
-      </h2>
-      {subtitle && (
-        <p
-          className="mt-4 text-sm font-bold uppercase"
-          style={{ letterSpacing: "0.2em", color: "rgba(255,255,255,0.25)" }}
-        >
-          {subtitle}
+    <AnimatedSection className="mb-12 max-w-[680px] md:mb-16">
+      {eyebrow && (
+        <p className="mb-4 font-mono text-xs font-medium uppercase tracking-widest text-muted">
+          {eyebrow}
         </p>
       )}
-      <div className="mt-5 mx-auto" style={{ width: 40, height: 1, background: "rgba(59,130,246,0.35)" }} />
-    </div>
+      <Heading className="text-4xl font-semibold tracking-tight text-foreground md:text-5xl">
+        {title}
+      </Heading>
+      {subtitle && <p className="mt-4 text-lg text-muted">{subtitle}</p>}
+    </AnimatedSection>
   );
 }

@@ -1,126 +1,29 @@
 "use client";
 
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useRouter, usePathname } from "@/i18n/navigation";
-import { Globe } from "lucide-react";
-import { useState, useRef, useEffect } from "react";
-
-const localeLabels: Record<string, string> = {
-  en: "EN",
-  es: "ES",
-};
+import { routing } from "@/i18n/routing";
 
 export default function LanguageSwitcher() {
+  const t = useTranslations("nav");
   const locale = useLocale();
   const router = useRouter();
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    function handleClick(e: MouseEvent | TouchEvent) {
-      if (ref.current && !ref.current.contains(e.target as Node)) {
-        setOpen(false);
-      }
-    }
-    document.addEventListener("mousedown", handleClick);
-    document.addEventListener("touchstart", handleClick);
-    return () => {
-      document.removeEventListener("mousedown", handleClick);
-      document.removeEventListener("touchstart", handleClick);
-    };
-  }, []);
-
-  useEffect(() => {
-    function handleKey(e: KeyboardEvent) {
-      if (e.key === "Escape") setOpen(false);
-    }
-    document.addEventListener("keydown", handleKey);
-    return () => document.removeEventListener("keydown", handleKey);
-  }, []);
-
-  function switchLocale(next: string) {
-    setOpen(false);
-    router.replace(pathname, { locale: next, scroll: false });
-  }
 
   return (
-    <div ref={ref} className="relative">
-      <button
-        onClick={() => setOpen((v) => !v)}
-        className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all duration-200 cursor-pointer"
-        style={{
-          color: open ? "#3b82f6" : "rgba(255,255,255,0.35)",
-          background: open ? "rgba(59,130,246,0.08)" : "transparent",
-          border: open ? "1px solid rgba(59,130,246,0.15)" : "1px solid transparent",
-        }}
-        aria-haspopup="listbox"
-        aria-expanded={open}
-        aria-label="Change language"
-        onMouseEnter={(e) => {
-          if (open) return;
-          const el = e.currentTarget as HTMLElement;
-          el.style.color = "rgba(255,255,255,0.75)";
-          el.style.background = "rgba(255,255,255,0.04)";
-        }}
-        onMouseLeave={(e) => {
-          if (open) return;
-          const el = e.currentTarget as HTMLElement;
-          el.style.color = "rgba(255,255,255,0.35)";
-          el.style.background = "transparent";
-        }}
-      >
-        <Globe size={15} />
-        <span className="font-bold uppercase" style={{ fontSize: 11, letterSpacing: "0.12em" }}>
-          {localeLabels[locale]}
-        </span>
-      </button>
-
-      {open && (
-        <div
-          role="listbox"
-          aria-label="Select language"
-          className="absolute right-0 top-full mt-2 rounded-xl overflow-hidden z-50"
-          style={{
-            minWidth: 90,
-            background: "rgba(10,10,10,0.92)",
-            border: "1px solid rgba(255,255,255,0.08)",
-            backdropFilter: "blur(16px)",
-            WebkitBackdropFilter: "blur(16px)",
-            boxShadow: "0 16px 40px rgba(0,0,0,0.4)",
-          }}
+    <div role="group" aria-label={t("language")} className="flex rounded-full border border-line p-0.5">
+      {routing.locales.map((code) => (
+        <button
+          key={code}
+          type="button"
+          lang={code}
+          aria-pressed={code === locale}
+          onClick={() => router.replace(pathname, { locale: code, scroll: false })}
+          className="cursor-pointer rounded-full px-2 py-1 font-mono text-xs font-medium uppercase text-subtle transition-colors duration-700 ease-fluid hover:text-foreground aria-pressed:bg-surface-3 aria-pressed:text-foreground"
         >
-          {Object.entries(localeLabels).map(([code, label]) => (
-            <button
-              key={code}
-              onClick={() => switchLocale(code)}
-              role="option"
-              aria-selected={code === locale}
-              className="w-full px-4 py-2.5 text-left transition-all duration-150 cursor-pointer font-bold uppercase"
-              style={{
-                fontSize: 11,
-                letterSpacing: "0.12em",
-                color: code === locale ? "#3b82f6" : "rgba(255,255,255,0.35)",
-                background: code === locale ? "rgba(59,130,246,0.08)" : "transparent",
-              }}
-              onMouseEnter={(e) => {
-                if (code === locale) return;
-                const el = e.currentTarget as HTMLElement;
-                el.style.color = "rgba(255,255,255,0.75)";
-                el.style.background = "rgba(255,255,255,0.04)";
-              }}
-              onMouseLeave={(e) => {
-                if (code === locale) return;
-                const el = e.currentTarget as HTMLElement;
-                el.style.color = "rgba(255,255,255,0.35)";
-                el.style.background = "transparent";
-              }}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-      )}
+          {code}
+        </button>
+      ))}
     </div>
   );
 }

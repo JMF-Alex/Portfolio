@@ -1,124 +1,164 @@
 {
+  "meta": {
+    "description": "Desarrollador full stack y sysadmin que crea aplicaciones web rápidas, APIs y la infraestructura donde se ejecutan."
+  },
   "nav": {
     "home": "Inicio",
     "about": "Sobre mí",
     "projects": "Proyectos",
-    "contact": "Contacto"
+    "contact": "Contacto",
+    "skip": "Saltar al contenido",
+    "open_menu": "Abrir menú",
+    "close_menu": "Cerrar menú",
+    "language": "Idioma"
   },
   "hero": {
-    "name": "JMF",
-    "role": "Desarrollador Full-Stack",
-    "description": "Creo experiencias digitales que combinan código limpio con diseño impactante. Especializado en tecnologías web modernas para dar vida a las ideas.",
-    "cta_projects": "Ver proyectos",
-    "cta_contact": "Contáctame"
+    "role": "Desarrollador full stack y sysadmin",
+    "title_1": "Creo aplicaciones web rápidas",
+    "title_2": "y los servidores donde se ejecutan.",
+    "description": "Soy JMF. Desde 2019 he lanzado plataformas web, herramientas de escritorio, plugins de Minecraft y un proxy inverso en Rust, y yo mismo los despliego y mantengo.",
+    "cta": "Empezar un proyecto",
+    "proof_projects": "proyectos lanzados",
+    "proof_years": "años programando",
+    "proof_skills": "tecnologías principales",
+    "scroll": "Desliza para explorar",
+    "terminal_label": "Registro de despliegue de esta web"
+  },
+  "tagline": {
+    "text": "El buen software es más que código limpio.\nSigue siendo rápido, seguro y fácil de cambiar\nmucho después del lanzamiento."
+  },
+  "featured": {
+    "eyebrow": "Trabajo destacado",
+    "title": "Proyectos que la gente usa de verdad",
+    "see_all": "Ver los {count} proyectos"
+  },
+  "stack": {
+    "eyebrow": "Stack",
+    "title": "Herramientas que uso a diario",
+    "more": "Ver el stack completo"
+  },
+  "process": {
+    "eyebrow": "Cómo trabajo",
+    "title": "Del primer mensaje a producción",
+    "step1_title": "Entender el problema",
+    "step1_desc": "Hablamos de quién lo va a usar y qué significa el éxito antes de escribir una sola línea de código.",
+    "step2_title": "Construir en pasos pequeños y visibles",
+    "step2_desc": "Recibes una versión funcional pronto y luego actualizaciones frecuentes que puedes probar y comentar.",
+    "step3_title": "Lanzarlo y mantenerlo en marcha",
+    "step3_desc": "Me encargo del despliegue con Docker y Nginx, para que el lanzamiento sea tranquilo y la app siga rápida después."
+  },
+  "cta": {
+    "title_1": "¿Tienes un proyecto en mente?",
+    "title_2": "Construyámoslo juntos.",
+    "desc": "Cuéntame qué necesitas y te responderé con próximos pasos claros y un plazo realista.",
+    "button": "Empezar un proyecto"
   },
   "about": {
-    "title": "Sobre mí",
-    "subtitle": "Conóceme y mi trayectoria",
-    "bio_title": "Quién soy",
-    "bio_p1": "Soy un desarrollador apasionado con amor por crear aplicaciones web elegantes y eficientes. Mi camino en la tecnología comenzó hace varios años y desde entonces no he dejado de aprender y construir.",
-    "bio_p2": "Creo en escribir código limpio y mantenible, y en crear experiencias de usuario que sean tanto hermosas como intuitivas. Cuando no estoy programando, me encontrarás explorando nuevas tecnologías y contribuyendo a proyectos de código abierto.",
-    "skills_title": "Habilidades y Tecnologías",
-    "experience_title": "Experiencia",
-
-    "exp1_role": "Desarrollador Full-Stack",
+    "eyebrow": "Sobre mí",
+    "role": "Desarrollador full stack y sysadmin",
+    "headline": "Escribo software y lo mantengo funcionando en producción.",
+    "bio_p1": "Soy un desarrollador al que le importan las aplicaciones web elegantes y eficientes. Mi camino en la tecnología empezó en 2019 y desde entonces no he dejado de aprender y construir, desde pequeños scripts en Python hasta plataformas completas y los servidores que las sostienen.",
+    "bio_p2": "Creo en el código limpio y mantenible, y en interfaces que resulten obvias de usar. Cuando no estoy programando, exploro nuevas tecnologías y contribuyo a proyectos de código abierto.",
+    "skills_eyebrow": "Habilidades",
+    "skills_title": "Habilidades y tecnologías",
+    "experience_eyebrow": "Experiencia",
+    "experience_title": "Mi trayectoria",
+    "exp1_role": "Desarrollador full stack",
     "exp1_company": "Estudiante",
-    "exp1_period": "2023 - Presente",
-    "exp1_desc": "Desarrollo de aplicaciones web y software en general, aprendiendo nuevas tecnologías y mejorando mis habilidades, infraestructura cloud, Node, Golang, Python, Java, Javascript...",
-
-    "exp2_role": "Desarrollador Junior",
+    "exp1_period": "2023 a la actualidad",
+    "exp1_desc": "Desarrollo de aplicaciones web y software en general, infraestructura cloud y aprendizaje constante con Node, Go, Python, Java y JavaScript.",
+    "exp2_role": "Desarrollador junior",
     "exp2_company": "Estudiante",
-    "exp2_period": "2021 - 2023",
-    "exp2_desc": "Primeros plugins y aplicaciones mas avanzadas en Java, Python y Node.js",
-
+    "exp2_period": "2021 a 2023",
+    "exp2_desc": "Primeros plugins y aplicaciones más avanzadas en Java, Python y Node.js.",
     "exp3_role": "Comienzos",
     "exp3_company": "Estudiante",
-    "exp3_period": "2019 - 2021",
-    "exp3_desc": "Primeros proyectos en Python y HTML/JS/CSS."
+    "exp3_period": "2019 a 2021",
+    "exp3_desc": "Primeros proyectos en Python, HTML, CSS y JavaScript.",
+    "cta": "Trabaja conmigo",
+    "avatar_alt": "Avatar pixel art de JMF",
+    "fact_since": "Programando desde",
+    "fact_projects": "Proyectos lanzados",
+    "fact_stack": "Stack principal"
   },
   "projects": {
+    "eyebrow": "Trabajo",
     "title": "Proyectos",
-    "subtitle": "Una selección de mis trabajos recientes",
+    "subtitle": "Plataformas web, herramientas de escritorio y software de servidor, creados y lanzados desde 2019.",
     "filter_all": "Todos",
     "filter_web": "Web",
     "filter_app": "App",
-    "view_project": "Ver Proyecto",
-    "view_code": "Código Fuente",
-
+    "filter_label": "Filtrar proyectos",
+    "category_web": "Web",
+    "category_app": "App",
+    "view_project": "Ver proyecto",
+    "view_code": "Código fuente",
     "project1_title": "Web de Tect.host",
-    "project1_desc": "Una página moderna optimizada para SEO y rendimiento excepcional sin dejar el diseño de lado.",
-
+    "project1_desc": "Una página moderna optimizada para SEO y un rendimiento excepcional sin dejar el diseño de lado.",
     "project2_title": "Juego de El Impostor",
-    "project2_desc": "Una aplicación web moderna para jugar con amigos al juego del impostor con salas privadas y sistema de votación.",
-
+    "project2_desc": "Una aplicación web para jugar con amigos al juego del impostor, con salas privadas y sistema de votación.",
     "project3_title": "HCSS Framework",
     "project3_desc": "Un framework completo de CSS con todas las utilidades y componentes necesarios para desarrollar una aplicación web.",
-
     "project4_title": "TShell",
-    "project4_desc": "Una aplicación de terminal con todas las utilidades integradas para administrar un sistema Linux sin ejecutar comandos.",
-
+    "project4_desc": "Una aplicación de terminal con utilidades integradas para administrar un sistema Linux sin escribir comandos.",
     "project5_title": "HCS-Manager",
-    "project5_desc": "Una aplicación para gestionar compras y ventas de artículos de CS2 funcionando con la API de Steam y otros mercados.",
-
+    "project5_desc": "Una aplicación para gestionar compras y ventas de artículos de CS2 con la API de Steam y otros mercados.",
     "project6_title": "Hex Generator",
-    "project6_desc": "Una aplicación web para generar degradados con códigos hexadecimales entre dos o varios colores seleccionables.",
-
+    "project6_desc": "Una aplicación web para generar degradados con códigos hexadecimales entre dos o más colores seleccionables.",
     "project7_title": "H-VMs",
-    "project7_desc": "Una aplicación de escritorio para gestionar máquinas virtuales de Hyper-V con una interfaz gráfica.",
-
+    "project7_desc": "Una aplicación de escritorio para crear y gestionar máquinas virtuales de Hyper V con una interfaz gráfica.",
     "project8_title": "TVoidGenerator",
-    "project8_desc": "Un plugin de Minecraft para generar mundos vacíos con parámetros customizables usando la API de PaperMC.",
-
+    "project8_desc": "Un plugin de Minecraft para generar mundos vacíos con parámetros personalizables usando la API de PaperMC.",
     "project9_title": "Tect-Starter",
-    "project9_desc": "Un script completo para Windows y Linux para iniciar servidores de Minecraft sin ejecutar comandos personalizando muchas funciones.",
-
+    "project9_desc": "Un script para Windows y Linux para iniciar servidores de Minecraft sin escribir comandos, con muchas opciones personalizables.",
     "project10_title": "HNotepad",
     "project10_desc": "Un editor de código con soporte para varios lenguajes y autocompletado de código.",
-
     "project11_title": "HPE",
-    "project11_desc": "Una aplicación de escritorio para editar fotos con exportación en múltiples formatos de imagen.",
-
+    "project11_desc": "Una aplicación de escritorio para editar fotos y exportarlas en múltiples formatos de imagen.",
     "project12_title": "HKG",
-    "project12_desc": "Una aplicación de escritorio para registrar todo lo que se pulsa en el teclado (keylogger).",
-
+    "project12_desc": "Una aplicación de escritorio que registra todas las teclas pulsadas (keylogger).",
     "project13_title": "HAC",
-    "project13_desc": "Una aplicación de escritorio para hacer clis automáticos con tempo personalizable (autoclicker).",
-
+    "project13_desc": "Una aplicación de escritorio que hace clics automáticos a un ritmo personalizable (autoclicker) con la API de Windows.",
     "project14_title": "README-Generator",
-    "project14_desc": "Una aplicación web para crear archivos README para repositorios de github de proyectos de programación.",
-
+    "project14_desc": "Una aplicación web para crear archivos README en Markdown para repositorios de GitHub.",
     "project15_title": "TSetSpawn",
-    "project15_desc": "Un plugin de Minecraft para crear y gestionar distintos puntos de aparición de jugadores con parámetros personalizables.",
-
+    "project15_desc": "Un plugin de Minecraft para crear y gestionar puntos de aparición de jugadores con parámetros personalizables.",
     "project16_title": "TChat",
-    "project16_desc": "Un plugin de Minecraft para crear y gestionar diferentes canales de chat para los jugadores.",
-
+    "project16_desc": "Un plugin de Minecraft para crear y gestionar canales de chat para los jugadores.",
     "project17_title": "HR Proxy",
-    "project17_desc": "Un servidor proxy inverso para dar servicio a servidores HTTP.",
-
+    "project17_desc": "Un servidor proxy inverso para servicios HTTP, escrito en Rust.",
     "project18_title": "HLookingGlass",
-    "project18_desc": "Aplicación web moderna de looking glass creada con Next.js y TailwindCSS."
+    "project18_desc": "Una aplicación web moderna de looking glass creada con Next.js y Tailwind CSS."
   },
   "contact": {
-    "title": "Contacto",
-    "subtitle": "¿Tienes un proyecto en mente? Hablemos",
+    "eyebrow": "Contacto",
+    "title": "Hablemos de tu proyecto",
+    "subtitle": "Envía un mensaje con el formulario o escríbeme directamente.",
     "name_label": "Nombre",
     "name_placeholder": "Tu nombre",
     "email_label": "Correo electrónico",
-    "email_placeholder": "tu@email.com",
+    "email_placeholder": "tu@empresa.com",
     "message_label": "Mensaje",
-    "message_placeholder": "Cuéntame sobre tu proyecto...",
-    "send": "Enviar Mensaje",
-    "sending": "Enviando...",
-    "success": "¡Mensaje enviado con éxito!",
-    "error": "Algo salió mal. Inténtalo de nuevo.",
-    "info_title": "Trabajemos juntos",
-    "info_desc": "Siempre estoy abierto a discutir nuevos proyectos, ideas creativas u oportunidades para ser parte de tu visión.",
-    "email_me": "Escríbeme a",
-    "follow": "Sígueme"
+    "message_placeholder": "¿Qué estás construyendo y en qué necesitas ayuda?",
+    "send": "Enviar mensaje",
+    "success": "Tu aplicación de correo debería abrirse con el mensaje listo para enviar.",
+    "name_required": "Escribe tu nombre.",
+    "email_invalid": "Introduce un correo válido, como nombre@empresa.com.",
+    "message_required": "Escribe un mensaje breve.",
+    "subject": "Nueva consulta de proyecto",
+    "info_title": "¿Prefieres el correo?",
+    "info_desc": "Estoy abierto a proyectos freelance, colaboraciones y puestos a tiempo completo. Escríbeme con todo el contexto que quieras.",
+    "email_me": "Correo",
+    "follow": "En otros sitios"
   },
   "footer": {
     "rights": "Todos los derechos reservados.",
-    "info": "Desarrollador Full Stack & Sysadmin"
+    "info": "Desarrollador full stack y sysadmin",
+    "nav": "Pie de página"
+  },
+  "notfound": {
+    "title": "Esta página no existe",
+    "desc": "Puede que el enlace esté roto o que la página se haya movido.",
+    "back": "Volver al inicio"
   }
 }

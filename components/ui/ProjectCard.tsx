@@ -1,6 +1,7 @@
-import { ExternalLink, Code2 } from "lucide-react";
+import { ArrowUpRight, GithubLogo } from "@phosphor-icons/react/dist/ssr";
 
 type Props = {
+  index?: number;
   title: string;
   description: string;
   tags: string[];
@@ -11,92 +12,54 @@ type Props = {
   viewCodeLabel: string;
 };
 
+const linkClass = "inline-flex items-center gap-1 rounded-full text-sm font-semibold text-muted transition-colors duration-700 ease-fluid hover:text-foreground";
+
 export default function ProjectCard({
+  index,
   title,
   description,
   tags,
+  category,
   projectUrl,
   codeUrl,
   viewProjectLabel,
   viewCodeLabel,
 }: Props) {
   return (
-    <article
-      className="group flex flex-col rounded-2xl overflow-hidden transition-all duration-300 hover:-translate-y-1"
-      style={{
-        background: "rgba(255,255,255,0.03)",
-        border: "1px solid rgba(255,255,255,0.07)",
-      }}
-      onMouseEnter={(e) => {
-        const el = e.currentTarget as HTMLElement;
-        el.style.borderColor = "rgba(59,130,246,0.2)";
-        el.style.background = "rgba(59,130,246,0.04)";
-      }}
-      onMouseLeave={(e) => {
-        const el = e.currentTarget as HTMLElement;
-        el.style.borderColor = "rgba(255,255,255,0.07)";
-        el.style.background = "rgba(255,255,255,0.03)";
-      }}
-    >
-      <div style={{ height: 1, background: "rgba(59,130,246,0.4)" }} />
+    <article className="group flex h-full flex-col rounded-2xl border border-line bg-surface p-6 transition-[translate,border-color,background-color] duration-700 ease-fluid hover:-translate-y-1 hover:border-line-strong hover:bg-surface-2">
+      <div className="mb-6 flex items-center justify-between font-mono text-xs">
+        <span className="uppercase tracking-widest text-subtle">{category}</span>
+        {index != null && (
+          <span className="text-subtle transition-colors duration-700 ease-fluid group-hover:text-accent">
+            {String(index).padStart(2, "0")}
+          </span>
+        )}
+      </div>
 
-      <div className="flex flex-col flex-1 p-6">
-        <h3 className="text-base font-bold mb-2 transition-colors duration-200" style={{ color: "rgba(255,255,255,0.85)" }}>
-          {title}
-        </h3>
+      <h3 className="mb-2 text-lg font-semibold text-foreground transition-colors duration-700 ease-fluid group-hover:text-accent-strong">{title}</h3>
+      <p className="mb-6 flex-1 text-sm text-muted">{description}</p>
 
-        <p className="text-sm leading-relaxed mb-5 flex-1" style={{ color: "rgba(255,255,255,0.35)" }}>
-          {description}
-        </p>
+      <ul className="mb-6 flex flex-wrap gap-2">
+        {tags.map((tag) => (
+          <li key={tag} className="rounded-full bg-surface-3 px-2 py-1 font-mono text-xs text-muted">
+            {tag}
+          </li>
+        ))}
+      </ul>
 
-        <div className="flex flex-wrap gap-2 mb-5">
-          {tags.map((tag) => (
-            <span key={tag} className="px-2.5 py-1 text-xs font-bold uppercase rounded-full" style={{ letterSpacing: "0.08em", color: "#3b82f6", background: "rgba(59,130,246,0.08)", border: "1px solid rgba(59,130,246,0.15)" }}>
-              {tag}
-            </span>
-          ))}
-        </div>
-
-        <div className="flex items-center gap-4 pt-4" style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}>
-          {projectUrl && (
-            <a
-              href={projectUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1.5 text-xs font-semibold uppercase transition-colors duration-200"
-              style={{ letterSpacing: "0.1em", color: "rgba(255,255,255,0.3)" }}
-              onMouseEnter={(e) =>
-                ((e.currentTarget as HTMLElement).style.color = "#3b82f6")
-              }
-              onMouseLeave={(e) =>
-                ((e.currentTarget as HTMLElement).style.color =
-                  "rgba(255,255,255,0.3)")
-              }
-            >
-              <ExternalLink size={13} />
-              {viewProjectLabel}
-            </a>
-          )}
-          {codeUrl && (
-            <a
-              href={codeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1.5 text-xs font-semibold uppercase transition-colors duration-200"
-              style={{ letterSpacing: "0.1em", color: "rgba(255,255,255,0.3)" }}
-              onMouseEnter={(e) =>
-                ((e.currentTarget as HTMLElement).style.color = "#3b82f6")
-              }
-              onMouseLeave={(e) =>
-                ((e.currentTarget as HTMLElement).style.color =
-                  "rgba(255,255,255,0.3)")
-              }
-            >
-              <Code2 size={13} />
-              {viewCodeLabel}
-            </a>
-          )}
-        </div>
+      <div className="flex items-center gap-6 border-t border-line pt-4">
+        {projectUrl && (
+          <a href={projectUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>
+            {viewProjectLabel}
+            <ArrowUpRight size={16} className="text-accent transition-transform duration-700 ease-fluid group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </a>
+        )}
+        {codeUrl && (
+          <a href={codeUrl} target="_blank" rel="noopener noreferrer" className={linkClass}>
+            <GithubLogo size={16} />
+            {viewCodeLabel}
+          </a>
+        )}
       </div>
     </article>
   );

@@ -1,10 +1,10 @@
 import type { Project } from "@/lib/types";
 
 export const allProjects: Project[] = [
-  { key: "project1", tags: ["Next.js", "TailwindCSS", "Typescript"], category: "web", projectUrl: "https://tect.host", codeUrl: "#", featured: true },
+  { key: "project1", tags: ["Next.js", "TailwindCSS", "Typescript"], category: "web", projectUrl: "https://tect.host", featured: true },
   { key: "project2", tags: ["Vite", "Socket.io", "TailwindCSS"], category: "web", projectUrl: "https://jmf-el-impostor.vercel.app/", codeUrl: "https://github.com/JMF-Alex/ElImpostor-Frontend", featured: true },
   { key: "project3", tags: ["SCSS", "PostCSS", "HTML"], category: "web", projectUrl: "https://jmf-alex.github.io/HCSS/", codeUrl: "https://github.com/JMF-Alex/HCSS", featured: true },
-  { key: "project4", tags: ["Golang", "Express.js", "PostgreSQL"], category: "app", projectUrl: "https://tshell.tect.host/", codeUrl: "#" },
+  { key: "project4", tags: ["Golang", "Express.js", "PostgreSQL"], category: "app", projectUrl: "https://tshell.tect.host/" },
   { key: "project5", tags: ["HTML", "Javascript", "CSS"], category: "web", projectUrl: "https://jmf-alex.github.io/HCS-Manager/", codeUrl: "https://github.com/JMF-Alex/HCS-Manager" },
   { key: "project6", tags: ["HTML", "Javascript", "CSS"], category: "web", projectUrl: "https://jmf-alex.github.io/Hex-Generator/", codeUrl: "https://github.com/JMF-Alex/Hex-Generator" },
   { key: "project7", tags: ["PowerShell", "Hyper-V", "W-Forms"], category: "app", projectUrl: "https://github.com/JMF-Alex/H-VMs/", codeUrl: "https://github.com/JMF-Alex/H-VMs" },

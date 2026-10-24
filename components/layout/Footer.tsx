@@ -1,60 +1,53 @@
-"use client";
-
 import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
+import SocialLinks from "@/components/ui/SocialLinks";
+import AnimatedSection from "@/components/ui/AnimatedSection";
+import { email } from "@/lib/data";
 
-import { socials } from "@/lib/data";
+const links = ["home", "about", "projects", "contact"] as const;
 
 export default function Footer() {
-  const t = useTranslations("footer");
+  const t = useTranslations();
   const year = new Date().getFullYear();
 
   return (
-    <footer style={{ borderTop: "1px solid rgba(255,255,255,0.06)", background: "rgba(0,0,0,0.3)" }}>
-      <div className="max-w-6xl mx-auto px-6 py-8">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-
-          <p className="text-xs font-bold" style={{ letterSpacing: "0.12em", color: "rgba(255,255,255,0.2)" }}>
-            © {year} JMF. {t("rights")}
-          </p>
-
-          <div className="flex items-center gap-2">
-            {socials.map(({ icon: Icon, href, label }) => (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={label}
-                className="p-2 rounded-lg transition-all duration-200"
-                style={{
-                  color: "rgba(255,255,255,0.25)",
-                  background: "transparent",
-                  border: "1px solid transparent",
-                }}
-                onMouseEnter={(e) => {
-                  const el = e.currentTarget as HTMLElement;
-                  el.style.color = "#3b82f6";
-                  el.style.background = "rgba(59,130,246,0.08)";
-                  el.style.borderColor = "rgba(59,130,246,0.15)";
-                }}
-                onMouseLeave={(e) => {
-                  const el = e.currentTarget as HTMLElement;
-                  el.style.color = "rgba(255,255,255,0.25)";
-                  el.style.background = "transparent";
-                  el.style.borderColor = "transparent";
-                }}
-              >
-                <Icon size={16} />
-              </a>
-            ))}
-          </div>
-
-          <p className="text-xs font-bold flex items-center gap-1.5" style={{ letterSpacing: "0.12em", color: "rgba(255,255,255,0.2)" }}>
-            {t("info")}
-          </p>
-
+    <footer className="border-t border-line">
+      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-12 sm:px-6 md:flex-row md:items-center md:justify-between">
+        <div>
+          <p className="text-base font-semibold text-foreground">JMF</p>
+          <p className="mt-1 text-sm text-muted">{t("footer.info")}</p>
+          <a href={`mailto:${email}`} className="mt-1 inline-block text-sm text-muted transition-colors duration-700 ease-fluid hover:text-foreground">
+            {email}
+          </a>
         </div>
+
+        <nav aria-label={t("footer.nav")}>
+          <ul className="flex flex-wrap gap-6">
+            {links.map((key) => (
+              <li key={key}>
+                <Link
+                  href={key === "home" ? "/" : `/${key}`}
+                  className="text-sm text-muted transition-colors duration-700 ease-fluid hover:text-foreground"
+                >
+                  {t(`nav.${key}`)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <SocialLinks />
       </div>
+
+      <AnimatedSection className="mx-auto max-w-6xl overflow-hidden px-4 sm:px-6">
+        <p aria-hidden className="select-none text-8xl font-semibold tracking-tight text-surface-3 sm:text-9xl">
+          JMF<span className="text-accent">.</span>
+        </p>
+      </AnimatedSection>
+
+      <p className="mx-auto max-w-6xl px-4 pt-6 pb-8 text-xs text-subtle sm:px-6">
+        © {year} JMF. {t("footer.rights")}
+      </p>
     </footer>
   );
 }

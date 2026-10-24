@@ -5,7 +5,9 @@ import { Link, usePathname } from "@/i18n/navigation";
 import LanguageSwitcher from "./LanguageSwitcher";
 import Image from "next/image";
 import { useState, useEffect } from "react";
-import { Menu, X } from "lucide-react";
+import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
+import { email } from "@/lib/data";
+import { useSlidingPill } from "@/lib/useSlidingPill";
 
 const navLinks = [
   { href: "/", key: "home" },
@@ -17,135 +19,142 @@ const navLinks = [
 export default function Navbar() {
   const t = useTranslations("nav");
   const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+  // Sliding highlight: follows the hovered link, rests on the current page
+  const { ref: listRef, pillStyle, moveTo, reset: resetPill } = useSlidingPill<HTMLUListElement>(
+    '[aria-current="page"]',
+    [pathname]
+  );
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    if (!open) return;
+    document.documentElement.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.documentElement.style.overflow = "";
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
 
-  useEffect(() => {
-    setMobileOpen(false);
-  }, [pathname]);
+  const isActive = (href: string) => pathname === href || (href !== "/" && pathname.startsWith(href));
+  const close = () => setOpen(false);
 
   return (
-    <header
-      className="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
-      style={{
-        background: scrolled ? "rgba(0,0,0,0.6)" : "transparent",
-        borderBottom: scrolled ? "1px solid rgba(255,255,255,0.06)" : "1px solid transparent",
-        backdropFilter: scrolled ? "blur(16px)" : "none",
-        WebkitBackdropFilter: scrolled ? "blur(16px)" : "none",
-      }}
-    >
-      <nav className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+    <>
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-4">
+        <nav
+          aria-label="Main"
+          className="nav-glass pointer-events-auto mt-6 flex w-max items-center gap-2 rounded-full border border-line-strong bg-surface/80 p-2 backdrop-blur-xl"
+        >
+          <Link href="/" onClick={close} className="group flex shrink-0 items-center gap-2 rounded-full pr-2">
+            <Image
+              src="/assets/img/logo.webp"
+              alt=""
+              width={32}
+              height={32}
+              className="rounded-full transition-transform duration-700 ease-fluid group-hover:rotate-12"
+              priority
+            />
+            <span className="text-sm font-semibold text-foreground">
+              JMF<span className="text-accent">.</span>
+            </span>
+            <span className="sr-only">{t("home")}</span>
+          </Link>
 
-        <Link href="/" className="flex items-center gap-2 group" aria-label="Home">
-          <Image
-            src="/assets/img/logo.webp"
-            alt="Logo"
-            width={32}
-            height={32}
-            className="rounded-lg transition-transform duration-200 group-hover:scale-105"
-            priority
-          />
-        </Link>
-
-        <ul className="hidden md:flex items-center gap-1">
-          {navLinks.map(({ href, key }) => {
-            const isActive = pathname === href || (href !== "/" && pathname.startsWith(href));
-            return (
+          <ul ref={listRef} onMouseLeave={resetPill} className="relative hidden items-center md:flex">
+            <li
+              aria-hidden
+              className="absolute inset-y-0 rounded-full bg-surface-3 transition-all duration-700 ease-fluid"
+              style={pillStyle}
+            />
+            {navLinks.slice(0, 3).map(({ href, key }) => (
               <li key={key}>
                 <Link
                   href={href}
-                  className="px-4 py-2 rounded-lg text-xs font-bold uppercase transition-all duration-200"
-                  style={{
-                    letterSpacing: "0.12em",
-                    color: isActive ? "#3b82f6" : "rgba(255,255,255,0.35)",
-                    background: isActive ? "rgba(59,130,246,0.08)" : "transparent",
-                    border: isActive ? "1px solid rgba(59,130,246,0.15)" : "1px solid transparent",
-                  }}
-                  onMouseEnter={(e) => {
-                    if (isActive) return;
-                    const el = e.currentTarget as HTMLElement;
-                    el.style.color = "rgba(255,255,255,0.75)";
-                    el.style.background = "rgba(255,255,255,0.04)";
-                  }}
-                  onMouseLeave={(e) => {
-                    if (isActive) return;
-                    const el = e.currentTarget as HTMLElement;
-                    el.style.color = "rgba(255,255,255,0.35)";
-                    el.style.background = "transparent";
-                  }}
+                  onMouseEnter={(e) => moveTo(e.currentTarget)}
+                  onFocus={(e) => moveTo(e.currentTarget)}
+                  onBlur={resetPill}
+                  aria-current={isActive(href) ? "page" : undefined}
+                  className="relative block rounded-full px-3 py-2 text-sm font-semibold text-muted transition-colors duration-700 ease-fluid hover:text-foreground aria-[current=page]:text-foreground"
                 >
                   {t(key)}
                 </Link>
               </li>
-            );
-          })}
+            ))}
+          </ul>
+
+          <span aria-hidden className="hidden h-4 w-px bg-line-strong md:block" />
+
+          <LanguageSwitcher />
+
+          <Link
+            href="/contact"
+            aria-current={isActive("/contact") ? "page" : undefined}
+            className="btn btn-primary group hidden text-sm leading-5 md:inline-flex"
+          >
+            {t("contact")}
+            <ArrowRight size={16} className="transition-transform duration-700 ease-fluid group-hover:translate-x-0.5" />
+          </Link>
+
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? t("close_menu") : t("open_menu")}
+            className="relative size-10 cursor-pointer rounded-full bg-surface-3 transition-colors duration-700 ease-fluid hover:bg-surface-4 active:scale-[0.98] md:hidden"
+          >
+            <span
+              className={`absolute inset-x-3 h-0.5 rounded-full bg-foreground transition-all duration-700 ease-fluid ${
+                open ? "top-1/2 -mt-px rotate-45" : "top-4"
+              }`}
+            />
+            <span
+              className={`absolute inset-x-3 h-0.5 rounded-full bg-foreground transition-all duration-700 ease-fluid ${
+                open ? "top-1/2 -mt-px -rotate-45" : "top-6"
+              }`}
+            />
+          </button>
+        </nav>
+      </header>
+
+      <div
+        id="mobile-menu"
+        inert={!open}
+        className={`fixed inset-0 z-40 flex flex-col justify-between bg-background/85 px-6 pt-24 pb-12 backdrop-blur-3xl transition-opacity duration-700 ease-fluid md:hidden ${
+          open ? "opacity-100" : "pointer-events-none opacity-0"
+        }`}
+      >
+        <ul className="flex flex-col gap-2">
+          {navLinks.map(({ href, key }, i) => (
+            <li key={key} className="overflow-hidden">
+              <Link
+                href={href}
+                onClick={close}
+                aria-current={isActive(href) ? "page" : undefined}
+                className={`flex items-baseline gap-4 py-2 text-4xl font-semibold tracking-tight text-muted transition-all duration-700 ease-fluid aria-[current=page]:text-foreground ${
+                  open ? "translate-y-0 opacity-100" : "translate-y-12 opacity-0"
+                }`}
+                style={{ transitionDelay: open ? `${100 + i * 50}ms` : "0ms" }}
+              >
+                <span className="font-mono text-xs text-accent">0{i + 1}</span>
+                {t(key)}
+              </Link>
+            </li>
+          ))}
         </ul>
 
-        <div className="flex items-center gap-2">
-          <LanguageSwitcher />
-          <button
-            onClick={() => setMobileOpen((v) => !v)}
-            className="md:hidden p-2 rounded-lg transition-all duration-200"
-            aria-label="Toggle menu"
-            style={{ color: "rgba(255,255,255,0.4)" }}
-            onMouseEnter={(e) => {
-              (e.currentTarget as HTMLElement).style.color = "rgba(255,255,255,0.85)";
-              (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.04)";
-            }}
-            onMouseLeave={(e) => {
-              (e.currentTarget as HTMLElement).style.color = "rgba(255,255,255,0.4)";
-              (e.currentTarget as HTMLElement).style.background = "transparent";
-            }}
-          >
-            {mobileOpen ? <X size={18} /> : <Menu size={18} />}
-          </button>
-        </div>
-      </nav>
-
-      {/* mobile -------------------- */}
-      {mobileOpen && (
-        <div
-          style={{
-            background: "rgba(0,0,0,0.85)",
-            borderTop: "1px solid rgba(255,255,255,0.06)",
-            backdropFilter: "blur(16px)",
-            WebkitBackdropFilter: "blur(16px)",
-          }}
+        <a
+          href={`mailto:${email}`}
+          className={`border-t border-line pt-6 text-base text-muted transition-all duration-700 ease-fluid hover:text-foreground ${
+            open ? "translate-y-0 opacity-100" : "translate-y-12 opacity-0"
+          }`}
+          style={{ transitionDelay: open ? "350ms" : "0ms" }}
         >
-          <ul className="flex flex-col p-3 gap-1">
-            {navLinks.map(({ href, key }) => {
-              const isActive =
-                pathname === href || (href !== "/" && pathname.startsWith(href));
-              return (
-                <li key={key}>
-                  <Link
-                    href={href}
-                    className="block px-4 py-3 rounded-lg text-xs font-bold uppercase transition-all duration-200"
-                    style={{
-                      letterSpacing: "0.12em",
-                      color: isActive ? "#3b82f6" : "rgba(255,255,255,0.35)",
-                      background: isActive
-                        ? "rgba(59,130,246,0.08)"
-                        : "transparent",
-                      border: isActive
-                        ? "1px solid rgba(59,130,246,0.15)"
-                        : "1px solid transparent",
-                    }}
-                  >
-                    {t(key)}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      )}
-    </header>
+          {email}
+        </a>
+      </div>
+    </>
   );
 }
